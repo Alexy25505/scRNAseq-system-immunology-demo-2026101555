@@ -70,4 +70,4 @@ Git 只跟踪上面列出的五个文件。克隆仓库后，需自行准备输�
 | `figures/figure1/marker_dotplot.pdf` | 各簇中候选标记基因的表达比例和平均表达水平 |
 | `figures/figure1/featureplot_marker_genes.pdf` | 选定基因在 UMAP 上的表达分布 |
 
-本仓库按课程讲义《08-Github的基础使用》整理，未附带样本或实测结果。[忽略规则](.gitignore)将原始数据、样本信息、Seurat 对象和临时文件保留在本地。
+[忽略规则](.gitignore)将原始数据、样本信息、Seurat 对象和临时文件保留在本地。
