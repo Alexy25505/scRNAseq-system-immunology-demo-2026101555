@@ -23,7 +23,7 @@
 | 二次过滤 | 同时满足 `nFeature_RNA > 200`、`nFeature_RNA < 6000` 和 `percent.mt < 10` |
 | 标准化与特征选择 | `NormalizeData` 使用默认参数，`FindVariableFeatures` 使用 `vst`，目标为 3000 个高变基因 |
 | 缩放与降维 | `ScaleData` 后运行 PCA，`npcs = 50` |
-| 邻居图与聚类 | 使用第 1 至 30 个主成分，`resolution = 0.5` |
+| 邻居图与聚类 | 使用第 1 至 30 个主成分，`resolution = 0.8` |
 | UMAP | `dims = 1:30`，与构建邻居图所用范围一致 |
 | 随机数 | 第二个脚本开头设置 `set.seed(42)` |
 
@@ -34,6 +34,10 @@
 `FindAllMarkers` 采用 `only.pos = TRUE`、`min.pct = 0.25` 和 `logfc.threshold = 0.25`，将每个簇相对其他细胞的正向标记基因写入 `results/tables/cluster_markers.csv`。
 
 点图比较脚本预设的候选基因。特征图单独展示 `CD3D`、`MS4A1`、`LYZ` 和 `NKG7`。预设基因与统计筛选得到的基因表来源不同，图上的簇编号本身不能确定细胞类型。
+
+## 分支比较
+
+`revision_1` 仅将聚类分辨率从主分支的 0.5 调整为 0.8，其余分析参数保持一致。比较时应使用同一个初筛对象，分别保存两次运行的簇数、各簇细胞数和标记基因表。当前没有输入数据，无法判断两个分辨率的实际差异。
 
 ## 复现记录
 
