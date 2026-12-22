@@ -39,7 +39,8 @@ scRNAseq-system-immunology-demo-2026101555/
 │   └── figure1/
 │
 └── docs/
-    └── analysis_notes.md```
+    └── analysis_notes.md
+```
 
 Git tracks the two scripts, this README, the analysis notes and [.gitignore](.gitignore). The scripts create the output directories when they run.
 
