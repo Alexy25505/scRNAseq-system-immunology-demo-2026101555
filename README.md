@@ -84,4 +84,4 @@ Rscript scripts/02_qc_cluster_marker.R
 
 ## Notes
 
-This repository follows the GitHub course tutorial. It contains no sample data or experimental results. Keep raw data, sample metadata, large Seurat objects and temporary files on your local machine.
+The [ignore rules](.gitignore) keep raw data, sample metadata, large Seurat objects and temporary files out of version control.
