@@ -1,73 +1,86 @@
 # scRNAseq-system-immunology-demo-2026101555
 
-本项目是医学组学与系统免疫学课程的 GitHub 练习。两个 R 脚本使用 Seurat 处理人源单细胞 RNA 测序数据，从 10X 表达矩阵生成细胞聚类图和各簇的标记基因表，供比较不同细胞群的表达特征。
+## Project overview
 
-## 分析流程
+This course project uses Seurat to explore differences in gene expression across immune cell clusters. Two R scripts take a human single-cell RNA sequencing (scRNA-seq) count matrix from 10X Genomics and produce quality control plots, a UMAP visualization and a table of marker genes for each cluster.
 
-| 顺序 | 脚本 | 主要工作 |
-| --- | --- | --- |
-| 01 | [创建 Seurat 对象](scripts/01_create_seurat_object.R) | 读入 10X 矩阵，初筛基因和细胞，计算线粒体转录本占比，保存对象。 |
-| 02 | [质控、聚类与标记基因分析](scripts/02_qc_cluster_marker.R) | 绘制质控图，过滤细胞，标准化并筛选高变基因，完成 PCA、聚类和 UMAP，再导出标记基因表及表达图。 |
+## Research field
 
-质控阈值、主成分范围和标记基因筛选条件见[分析记录](docs/analysis_notes.md)。
+Medical omics and systems immunology.
 
-## 本地目录
+## Analysis workflow
+
+1. [01_create_seurat_object.R](scripts/01_create_seurat_object.R) reads the count matrix, applies initial filters, creates a Seurat object and calculates the percentage of mitochondrial counts per cell.
+2. [02_qc_cluster_marker.R](scripts/02_qc_cluster_marker.R) plots quality control metrics, filters cells, normalizes expression, selects variable genes and runs PCA. It then clusters cells, visualizes them with UMAP and identifies marker genes.
+
+See the [analysis notes](docs/analysis_notes.md) for the parameters used on this branch.
+
+## Directory structure
 
 ```text
 scRNAseq-system-immunology-demo-2026101555/
+│
 ├── README.md
 ├── .gitignore
+│
 ├── scripts/
 │   ├── 01_create_seurat_object.R
 │   └── 02_qc_cluster_marker.R
-├── docs/
-│   └── analysis_notes.md
+│
 ├── data/
 │   ├── raw/
 │   └── metadata/
+│
 ├── results/
 │   ├── objects/
 │   └── tables/
-└── figures/
-    └── figure1/
+│
+├── figures/
+│   └── figure1/
+│
+└── docs/
+    └── analysis_notes.md```
+
+Git tracks the two scripts, this README, the analysis notes and [.gitignore](.gitignore). The scripts create the output directories when they run.
+
+## Input data
+
+Create `data/raw/filtered_feature_bc_matrix/` under the project root and place all three files from the same sample there.
+
+```text
+data/raw/filtered_feature_bc_matrix/
+├── barcodes.tsv.gz
+├── features.tsv.gz
+└── matrix.mtx.gz
 ```
 
-Git 只跟踪上面列出的五个文件。克隆仓库后，需自行准备输入目录和数据。脚本会创建输出目录。
+## Running order
 
-## 运行方法
+Install R and run the following command in the R console if the packages are missing.
 
-1. 安装 R。在 R 控制台中安装依赖，已有这些包时可跳过。
+```r
+install.packages(c("Seurat", "dplyr", "ggplot2", "patchwork"))
+```
 
-   ```r
-   install.packages(c("Seurat", "dplyr", "ggplot2", "patchwork"))
-   ```
+Run these commands from the project root in a terminal. The second script reads the object saved by the first.
 
-2. 将同一样本的三个 10X 文件放入项目根目录下的 `data/raw/filtered_feature_bc_matrix/`。
+```bash
+Rscript scripts/01_create_seurat_object.R
+Rscript scripts/02_qc_cluster_marker.R
+```
 
-   ```text
-   data/raw/filtered_feature_bc_matrix/
-   ├── barcodes.tsv.gz
-   ├── features.tsv.gz
-   └── matrix.mtx.gz
-   ```
+## Output files
 
-3. 在项目根目录打开终端，依次执行以下命令。第一步成功生成原始对象后再执行第二步。
-
-   ```bash
-   Rscript scripts/01_create_seurat_object.R
-   Rscript scripts/02_qc_cluster_marker.R
-   ```
-
-## 预期输出
-
-| 路径 | 内容 |
+| Expected file | Contents |
 | --- | --- |
-| `results/objects/01_raw_seurat_object.rds` | 初筛后带有线粒体占比的对象 |
-| `results/objects/02_processed_seurat_object.rds` | 含聚类标签和降维坐标的对象 |
-| `results/tables/cluster_markers.csv` | 各簇的正向标记基因 |
-| `figures/figure1/QC_violin_before_filtering.pdf` | 二次过滤前的质控指标分布 |
-| `figures/figure1/UMAP_clusters.pdf` | 按簇着色的 UMAP 图 |
-| `figures/figure1/marker_dotplot.pdf` | 各簇中候选标记基因的表达比例和平均表达水平 |
-| `figures/figure1/featureplot_marker_genes.pdf` | 选定基因在 UMAP 上的表达分布 |
+| `results/objects/01_raw_seurat_object.rds` | Seurat object after initial filtering |
+| `results/objects/02_processed_seurat_object.rds` | Processed object with cluster labels and embeddings |
+| `results/tables/cluster_markers.csv` | Positive markers by cluster |
+| `figures/figure1/QC_violin_before_filtering.pdf` | Distributions of cell quality metrics before the second filter |
+| `figures/figure1/UMAP_clusters.pdf` | UMAP colored by cluster |
+| `figures/figure1/marker_dotplot.pdf` | Average expression and percentage of cells expressing each selected gene by cluster |
+| `figures/figure1/featureplot_marker_genes.pdf` | Expression of selected genes on the UMAP |
 
-本仓库按课程讲义《08-Github的基础使用》整理，未附带样本或实测结果。[忽略规则](.gitignore)将原始数据、样本信息、Seurat 对象和临时文件保留在本地。
+## Notes
+
+This repository follows the GitHub course tutorial. It contains no sample data or experimental results. Keep raw data, sample metadata, large Seurat objects and temporary files on your local machine.
